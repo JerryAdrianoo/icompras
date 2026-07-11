@@ -1,0 +1,19 @@
+# IntelliJ
+.idea/
+*.iml
+
+# Zips dos projetos (redundantes com as pastas)
+*.zip
+
+# Maven
+target/
+
+# Dados persistidos do PostgreSQL (bind mounts do Docker)
+servicos/database/data/
+servicos/database/data.bak/
+
+# Logs
+*.log
+
+# OS
+.DS_Store

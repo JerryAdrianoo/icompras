@@ -1,0 +1,31 @@
+version: '3.9'
+services:
+
+  db:
+    image: postgres:17.4
+    container_name: db_i_compras
+    restart: always
+    # set shared memory limit when using docker compose
+    shm_size: 128mb
+    # or set shared memory limit when deploy via swarm stack
+    #volumes:
+    #  - type: tmpfs
+    #    target: /dev/shm
+    #    tmpfs:
+    #      size: 134217728 # 128*2^20 bytes = 128Mb
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      # POSTGRES_MULTIPLE_DATABASES nao e suportado pela imagem oficial do postgres.
+      # Os 3 bancos + tabelas sao criados pelo script em ./init (rodado no 1o boot).
+    ports:
+      - "5555:5432"
+    volumes:
+      # volume nomeado gerenciado pelo podman/docker (ownership correta, evita
+      # problemas de permissao do bind-mount em podman rootless)
+      - pgdata:/var/lib/postgresql/data
+      # scripts de init (rodam apenas quando o pgdata esta vazio)
+      - ./init:/docker-entrypoint-initdb.d:ro
+
+volumes:
+  pgdata:
