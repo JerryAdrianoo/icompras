@@ -24,7 +24,7 @@ public class ClienteController {
          return ResponseEntity.ok(cliente);
     }
 
-    @GetMapping("{codigo}")
+    @GetMapping("{codigo}") //@PathVariable vai pegar o id da URL e passar no parametro do método
     public ResponseEntity<Cliente> obterDados(@PathVariable("codigo") Long codigo) {
         return clienteService.obterPorCodigo(codigo)
                 .map(ResponseEntity::ok)

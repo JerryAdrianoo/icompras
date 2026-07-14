@@ -12,6 +12,9 @@ target/
 servicos/database/data/
 servicos/database/data.bak/
 
+# Dados persistidos do MinIO (bind mount do Docker)
+servicos/bucket/docs/
+
 # Logs
 *.log
 
