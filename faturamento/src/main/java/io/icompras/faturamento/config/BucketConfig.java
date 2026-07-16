@@ -1,5 +1,6 @@
-package io.icompras.faturamento.config.props;
+package io.icompras.faturamento.config;
 
+import io.icompras.faturamento.config.props.MinioProps;
 import io.minio.MinioClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
