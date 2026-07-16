@@ -20,4 +20,8 @@ public class ProdutoService {
     public Optional<Produto> obterPorCodigo(Long codigo) {
         return repository.findById(codigo);
     }
+
+    public void deletarProduto(Produto produto) {
+        produto.setAtivo(false);
+        repository.save(produto); }
 }
