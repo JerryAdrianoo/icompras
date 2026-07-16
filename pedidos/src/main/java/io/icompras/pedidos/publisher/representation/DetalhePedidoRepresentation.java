@@ -18,6 +18,8 @@ public record DetalhePedidoRepresentation(
         String dataPedido,
         BigDecimal total,
         StatusPedido statusPedido,
+        String urlNotaFiscal,
+        String codigoRastreio,
         List<DetalheItemPedidoRepresentation> itens
 
 ) {
