@@ -1,7 +1,7 @@
 package io.icompras.faturamento.controller;
 
-import io.icompras.faturamento.config.props.bucket.BucketFile;
-import io.icompras.faturamento.config.props.bucket.BucketService;
+import io.icompras.faturamento.bucket.BucketFile;
+import io.icompras.faturamento.bucket.BucketService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;

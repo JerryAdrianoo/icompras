@@ -30,6 +30,6 @@ public class PedidoMapper {
 
     private ItemPedido mapItem(DetalheItemPedidoRepresentation detalheItemPedidoRepresentation) {
         return new ItemPedido(detalheItemPedidoRepresentation.codigoProduto(), detalheItemPedidoRepresentation.nome(),
-                detalheItemPedidoRepresentation.valorUnitario(), detalheItemPedidoRepresentation.quantidade());
+                detalheItemPedidoRepresentation.valorUnitario(), detalheItemPedidoRepresentation.quantidade(), detalheItemPedidoRepresentation.total());
     }
 }

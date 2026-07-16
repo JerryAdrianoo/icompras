@@ -1,4 +1,4 @@
-package io.icompras.faturamento.config.props.bucket;
+package io.icompras.faturamento.bucket;
 
 import org.springframework.http.MediaType;
 

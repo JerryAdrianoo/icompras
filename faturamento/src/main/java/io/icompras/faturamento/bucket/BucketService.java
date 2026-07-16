@@ -1,4 +1,4 @@
-package io.icompras.faturamento.config.props.bucket;
+package io.icompras.faturamento.bucket;
 
 import io.icompras.faturamento.config.props.MinioProps;
 import io.minio.GetPresignedObjectUrlArgs;
@@ -38,7 +38,7 @@ public class BucketService {
                     .method(Method.GET)
                     .bucket(minioProps.getBucketName())
                     .object(fileName)
-                    .expiry(1, TimeUnit.HOURS)
+                    .expiry(7, TimeUnit.DAYS)
                     .build();
 
             return client.getPresignedObjectUrl(object);
